@@ -239,9 +239,6 @@
     <img src="{{ $qrBase64 }}" style="width: 120px; height: 120px;">
 @endif                    </div>
 
-<div class="validation-text">
-                        {{ $verificationUuid}}
-                    </div>
                     <div class="validation-text">
                         Escanea para validar este recibo
                     </div>

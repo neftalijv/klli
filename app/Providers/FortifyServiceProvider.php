@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Laravel\Fortify\Contracts\LoginResponse;
+use Laravel\Fortify\Contracts\RegisterResponse;
 use Laravel\Fortify\Fortify;
 
 class FortifyServiceProvider extends ServiceProvider
@@ -18,7 +20,17 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $home = config('fortify.home', '/dashboard');
+
+        $this->app->singleton(LoginResponse::class, fn () => new class ($home) implements LoginResponse {
+            public function __construct(private string $home) {}
+            public function toResponse($request) { return redirect($this->home); }
+        });
+
+        $this->app->singleton(RegisterResponse::class, fn () => new class ($home) implements RegisterResponse {
+            public function __construct(private string $home) {}
+            public function toResponse($request) { return redirect($this->home); }
+        });
     }
 
     /**

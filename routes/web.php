@@ -8,9 +8,8 @@ Route::view('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
+    Route::livewire('receipts/create', 'receipts.create-receipt')->name('receipts.create');
 });
-
-Route::livewire('receipts/create', 'receipts.create-receipt')->name('receipts.create');
 
 Route::get('/receipts/{receipt}/pdf', [ReceiptPdfController::class, 'show'])
     ->name('receipts.pdf.show');

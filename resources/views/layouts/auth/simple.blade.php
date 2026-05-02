@@ -3,16 +3,15 @@
     <head>
         @include('partials.head')
     </head>
-    <body class="min-h-screen bg-white antialiased dark:bg-linear-to-b dark:from-neutral-950 dark:to-neutral-900">
-        <div class="bg-background flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
-            <div class="flex w-full max-w-sm flex-col gap-2">
-                <a href="{{ route('home') }}" class="flex flex-col items-center gap-2 font-medium" wire:navigate>
-                    <span class="flex h-9 w-9 mb-1 items-center justify-center rounded-md">
-                        <x-app-logo-icon class="size-9 fill-current text-black dark:text-white" />
-                    </span>
-                    <span class="sr-only">{{ config('app.name', 'Laravel') }}</span>
+    <body class="min-h-screen antialiased bg-slate-50 dark:bg-slate-950">
+        <div class="flex min-h-svh flex-col items-center justify-center p-6 md:p-10">
+            <div class="flex w-full max-w-sm flex-col gap-8">
+                <a href="{{ route('home') }}" class="flex justify-center" wire:navigate>
+                    <div class="rounded-2xl bg-white px-8 py-5 shadow-xl">
+                        <img src="{{ asset('images/etna20-logo.png') }}" alt="ETNA20" class="h-20 w-auto" />
+                    </div>
                 </a>
-                <div class="flex flex-col gap-6">
+                <div class="rounded-2xl border border-slate-200 bg-white p-8 shadow-xl dark:border-slate-800 dark:bg-slate-900">
                     {{ $slot }}
                 </div>
             </div>
