@@ -21,6 +21,20 @@
                     <flux:sidebar.item icon="document-text" :href="route('receipts.create')" :current="request()->routeIs('receipts.create')" wire:navigate>
                         {{ __('Generar recibo') }}
                     </flux:sidebar.item>
+                    <flux:sidebar.item icon="archive-box" :href="route('receipts.index')" :current="request()->routeIs('receipts.index')" wire:navigate>
+                        {{ __('Gestionar recibos') }}
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="chart-bar" :href="route('reports.defaulters')" :current="request()->routeIs('reports.defaulters')" wire:navigate>
+                        {{ __('Reporte de morosos') }}
+                    </flux:sidebar.item>
+                </flux:sidebar.group>
+                <flux:sidebar.group :heading="__('Catálogos')" class="grid">
+                    <flux:sidebar.item icon="building-office-2" :href="route('buildings.index')" :current="request()->routeIs('buildings.index')" wire:navigate>
+                        {{ __('Edificios') }}
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="home-modern" :href="route('units.index')" :current="request()->routeIs('units.index')" wire:navigate>
+                        {{ __('Unidades') }}
+                    </flux:sidebar.item>
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 

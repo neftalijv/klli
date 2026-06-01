@@ -17,9 +17,10 @@ class ReceiptPdfService
             'community',
         ]);
 
-        $validationUrl = route('receipts.validation.show', [
+        $validationPath = route('receipts.validation.show', [
             'uuid' => $receipt->verification_uuid,
-        ]);
+        ], false);
+        $validationUrl = 'https://klli.app' . $validationPath;
 
         $renderer = new GDLibRenderer(220);
         $writer = new Writer($renderer);

@@ -216,7 +216,13 @@
 
                     <div class="row">
                         <span class="label">Método de pago:</span>
-                        {{ $paymentMethod }}
+                        {{ match($paymentMethod) {
+                            'transfer' => 'Transferencia',
+                            'deposit'  => 'Depósito',
+                            'cash'     => 'Efectivo',
+                            'card'     => 'Tarjeta',
+                            default    => $paymentMethod,
+                        } }}
                     </div>
 
                     @if(!empty($reference))
